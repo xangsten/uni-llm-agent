@@ -8,7 +8,7 @@ from jsonschema import ValidationError
 from src import agent, baseline
 from src.model import Ollama
 from src.paper_loader import paper_for
-from src.retrieval import BM25
+from src.retrieval import BM25, E5, E5_MODEL, E5_REVISION, RETRIEVAL_MODES, RRF_K, E5Encoder, Hybrid
 from src.validation import index_rows, read_jsonl, write_jsonl
 
 
@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--model", default=os.getenv("OLLAMA_MODEL", "qwen3.5:4b"))
     parser.add_argument("--url", default=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"))
     parser.add_argument("--top-k", type=int, default=8)
+    parser.add_argument("--retriever", choices=RETRIEVAL_MODES, default="bm25")
     parser.add_argument("--max-context-chars", type=int, default=9000)
     parser.add_argument("--num-ctx", type=int, default=8192)
     parser.add_argument("--resume", action="store_true", help="Reuse successful rows in the run log")
@@ -34,12 +35,26 @@ def main():
     model = Ollama(url, args.model, args.num_ctx)
     method = {"baseline": baseline, "agent": agent}[args.method]
     settings = {"method": args.method, "model": model.model, "options": model.options,
-                "top_k": args.top_k, "max_context_chars": args.max_context_chars}
+                "top_k": args.top_k, "max_context_chars": args.max_context_chars,
+                "retriever": args.retriever}
     inputs = index_rows(read_jsonl(args.input))
     if not inputs:
         parser.error("input file is empty")
+    encoder = None
+    if args.retriever != "bm25":
+        try:
+            encoder = E5Encoder()
+        except (OSError, ValueError, RuntimeError) as error:
+            parser.exit(1, f"Could not load {E5_MODEL}: {error}\n")
+        settings["embedding_model"] = E5_MODEL
+        settings["embedding_revision"] = E5_REVISION
+    if args.retriever == "hybrid":
+        settings["rrf_k"] = RRF_K
     indexes = {}
     previous = index_rows(read_jsonl(log)) if args.resume and log.exists() else {}
+    for saved in previous.values():
+        if "settings" in saved:
+            saved["settings"].setdefault("retriever", "bm25")
     predictions, logs = [], []
     errors = 0
     for instance_id, row in inputs.items():
@@ -48,7 +63,12 @@ def main():
             paper = paper_for(row)
             path = row["article_path"]
             if path not in indexes:
-                indexes[path] = BM25(paper["blocks"])
+                blocks = paper["blocks"]
+                if args.retriever == "bm25":
+                    indexes[path] = BM25(blocks)
+                else:
+                    semantic = E5(blocks, encoder)
+                    indexes[path] = semantic if args.retriever == "e5" else Hybrid(BM25(blocks), semantic)
             candidates = indexes[path].retrieve(row["claim"]["text"], args.top_k, args.max_context_chars)
             blocks = [block for block, _ in candidates]
             record["retrieval"] = [{"bid": block["bid"], "score": score} for block, score in candidates]
