@@ -1,0 +1,145 @@
+{
+  "run": {
+    "model": "gpt-6-luna",
+    "runner": "Codex subagents",
+    "verifier_batches": "one independent batch per paper, six claims per batch",
+    "critic_batches": "separate subagent, same per-claim contexts and verifier drafts",
+    "shared_baseline_and_agent_verifier": true,
+    "bm25_top_k": 8,
+    "bm25_max_context_chars": 9000,
+    "critic_policy": "may remove draft IDs and revise verdict; may not add IDs",
+    "claims": 12,
+    "verifier_retries": 1,
+    "inputs_sha256": "07b73116c2a03d4de2913543a181eb29aec875ad863e409a69e634deb8cd7268",
+    "reference_sha256": "aa23cc541264ec86857d423670f721d4ea774feaa67bfaa3c07fa505def7860a",
+    "article_sha256": {
+      "P023": "77cdc4a0e4f87923fb3de13558958ac7fa6736111bcd2b36a0a1dd9c77ea62ea",
+      "P050": "aa4e0729bab906f01ecaab652b0a83168bbb536f5d54884d636e6cc87630d9e3"
+    },
+    "verify_prompt_sha256": "ac3822b801b2ace284a339a6954c642d6e2b7b59bb8383f5a6a63c20ae9c5922",
+    "critique_prompt_sha256": "5ee46e32912c11928d86b4c7749199aee4c28cfbde31a2d5b419201b5692d5b4"
+  },
+  "baseline": {
+    "verdict_accuracy": {
+      "numerator": 11,
+      "denominator": 12,
+      "value": 0.9166666666666666
+    },
+    "confusion_true_by_predicted": {
+      "warranted": {
+        "warranted": 11,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 1
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      }
+    },
+    "evidence_micro_precision": {
+      "numerator": 14,
+      "denominator": 18,
+      "value": 0.7777777777777778
+    },
+    "evidence_micro_recall": {
+      "numerator": 14,
+      "denominator": 26,
+      "value": 0.5384615384615384
+    },
+    "evidence_micro_f1": {
+      "numerator": 28,
+      "denominator": 44,
+      "value": 0.6363636363636364
+    },
+    "evidence_exact_match": {
+      "numerator": 1,
+      "denominator": 12,
+      "value": 0.08333333333333333
+    }
+  },
+  "agent": {
+    "verdict_accuracy": {
+      "numerator": 11,
+      "denominator": 12,
+      "value": 0.9166666666666666
+    },
+    "confusion_true_by_predicted": {
+      "warranted": {
+        "warranted": 11,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 1
+      },
+      "overclaimed": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "contradicted": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "insufficient": {
+        "warranted": 0,
+        "overclaimed": 0,
+        "contradicted": 0,
+        "insufficient": 0
+      }
+    },
+    "evidence_micro_precision": {
+      "numerator": 14,
+      "denominator": 18,
+      "value": 0.7777777777777778
+    },
+    "evidence_micro_recall": {
+      "numerator": 14,
+      "denominator": 26,
+      "value": 0.5384615384615384
+    },
+    "evidence_micro_f1": {
+      "numerator": 28,
+      "denominator": 44,
+      "value": 0.6363636363636364
+    },
+    "evidence_exact_match": {
+      "numerator": 1,
+      "denominator": 12,
+      "value": 0.08333333333333333
+    }
+  },
+  "retrieval": {
+    "reference_evidence_micro_recall": {
+      "numerator": 19,
+      "denominator": 26,
+      "value": 0.7307692307692307
+    },
+    "claims_with_all_reference_evidence_retrieved": {
+      "numerator": 5,
+      "denominator": 12,
+      "value": 0.4166666666666667
+    }
+  },
+  "critic": {
+    "removed_evidence_count": 0,
+    "claims_with_removed_evidence": 0,
+    "changed_verdict_count": 0
+  }
+}
