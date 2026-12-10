@@ -1,4 +1,4 @@
-"""Generate draft variants; equivalence is reviewed by the team before scoring."""
+"""Regenerate the archived v2 robustness variants for review before scoring."""
 import json
 import re
 import sys
@@ -51,7 +51,7 @@ def main():
     existing = index_rows(read_jsonl(manifest_path), "variant_instance_id")
     if any(row["semantic_equivalence_checked"] for row in existing.values()):
         raise SystemExit("The manifest contains reviewed variants. Keep those reviewed files for scoring.")
-    inputs = index_rows(read_jsonl(ROOT / "data/submission/inputs.jsonl"))
+    inputs = index_rows(read_jsonl(ROOT / "data/demo/v2_bm25/inputs.jsonl"))
     variants, manifest = [], []
     formatted = {}
     for ident, text in PARAPHRASES.items():

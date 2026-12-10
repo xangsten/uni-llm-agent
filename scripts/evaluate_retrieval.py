@@ -17,7 +17,7 @@ from src.validation import ROOT, check_evidence, index_rows, read_jsonl, validat
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper-id", required=True, help="Evaluate only claims from this paper")
-    parser.add_argument("--inputs", type=Path, default=ROOT / "data/submission/inputs.jsonl")
+    parser.add_argument("--inputs", type=Path, default=ROOT / "data/demo/v2_bm25/inputs.jsonl")
     parser.add_argument("--reference", type=Path, default=ROOT / "data/demo/independent_reference.jsonl")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--top-k", type=int, default=8)

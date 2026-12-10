@@ -1,6 +1,6 @@
 # SciAudit · учебный проект LLM
 
-Проект проверяет научное утверждение по полной машиночитаемой версии одной статьи. Актуальный набор `v2` содержит по шесть утверждений на статью, включая по одному численному. Остальные охватывают сравнение условий, абляции, устойчивость, разбор ошибки и проверку согласия с человеком. У каждого утверждения указано место исходной формулировки в PDF.
+Проект проверяет научное утверждение по полной машиночитаемой версии одной статьи. Рабочий набор `data/submission/inputs.jsonl` содержит 12 утверждений из расширенного набора: шесть по P023 и шесть по P050. Для P050 отобраны сравнение на ARC-Challenge с фиксированным составом моделей, символьная эвристика MATH, границы вывода о выборе судьи, согласие с людьми, результаты на старых моделях и расхождение чисел на NarrativeQA. У каждого утверждения указано место исходной формулировки в PDF.
 
 | ID в списке | Статья | Локальные данные |
 | --- | --- | --- |
@@ -29,10 +29,9 @@ python scripts/validate.py --kind input --path data/submission/inputs.jsonl
 Исполняемый вариант подключается к Ollama. Можно выбрать другую совместимую модель через `--model` и сервер через `--url`. Настройки по умолчанию: `qwen3.5:4b`, температура 0, seed 42, контекст 8192 токенов, предел выхода 640 токенов. Промпты находятся в `src/model.py`. При прерывании запустите ту же команду с `--resume` и теми же параметрами. Причины технических ошибок сохраняются в логах, а успешные ответы записываются по мере готовности.
 
 ```bash
-# Команды воспроизводимого прогона после самостоятельной ручной разметки.
-python run.py --method baseline --input data/submission/inputs.jsonl --output data/submission/llm_raw.jsonl
-python run.py --method agent --input data/submission/inputs.jsonl --output data/submission/agent_raw.jsonl
-python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl
+# Воспроизводимый запуск однопроходной модели.
+python run.py --method baseline --input data/submission/inputs.jsonl --output outputs/llm_new.jsonl
+python scripts/validate.py --kind prediction --path outputs/llm_new.jsonl
 ```
 
 ### Режимы поиска
@@ -68,16 +67,16 @@ python scripts/evaluate_retrieval.py --paper-id P023 --output data/demo/retrieva
 
 ## Черновая разметка Luna
 
-Файл `data/demo/independent_reference.jsonl` содержит черновую автоматическую разметку 12 утверждений `v2`. Два субагента Luna независимо обработали свои статьи целиком по структурированным текстам и сверяли нужные фрагменты с PDF. Источники разметки ограничивались текущими утверждениями, статьями и схемой ответа.
+Файл `data/demo/independent_reference.jsonl` содержит черновую автоматическую разметку 12 утверждений `v2`. Два субагента Luna независимо обработали свои статьи целиком по структурированным текстам и сверяли нужные фрагменты с PDF. Источники разметки ограничивались утверждениями v2, статьями и схемой ответа.
 
-В `data/demo/v1_bm25/` сохранён ранний эксперимент с исходным набором утверждений `v1` и контекстом BM25. Для текущих запусков используйте `data/submission/inputs.jsonl` и новые `instance_id` вида `P023_v2_c01`.
+В `data/demo/v1_bm25/` сохранён ранний эксперимент с исходным набором утверждений `v1` и контекстом BM25. Входы эксперимента v2 с ID вида `P023_v2_c01` находятся в `data/demo/v2_bm25/inputs.jsonl`. Для рабочего набора используйте `data/submission/inputs.jsonl`.
 
 ### Оценка модели по черновому эталону Luna
 
 Подготовьте `outputs/model_predictions.jsonl` с ответами оцениваемой модели на те же 12 `instance_id`. В эталоне Luna поле `predicted_eids` задаёт ожидаемые ID. В ответе оцениваемой модели это поле задаёт выбранные ID.
 
 ```bash
-python scripts/validate.py --kind prediction --path outputs/model_predictions.jsonl
+python scripts/validate.py --kind prediction --path outputs/model_predictions.jsonl --inputs data/demo/v2_bm25/inputs.jsonl
 python scripts/score.py --gold-kind prediction --gold data/demo/independent_reference.jsonl \
   --pred outputs/model_predictions.jsonl
 ```
@@ -88,7 +87,7 @@ python scripts/score.py --gold-kind prediction --gold data/demo/independent_refe
 
 Два субагента `gpt-6-luna` выполнили первый проход, по одной группе из шести утверждений на статью. Для каждого утверждения модель получила только его текст и свою выдачу реального BM25, до 8 блоков и 9000 символов. Первый проход оценивался как baseline и одновременно служил черновиком агента. Отдельный субагент Luna применил промпт критика из `src/model.py` к каждому черновику с тем же контекстом. Независимый эталон использовался при подсчёте метрик. Такой дизайн измеряет вклад критика при фиксированном первом проходе.
 
-Файлы эксперимента находятся в `data/demo/v2_bm25/`. `llm_raw.jsonl` и `agent_raw.jsonl` содержат ответы обеих стадий, `retrieval.jsonl` сохраняет ранжированные ID и изменения после критики, `metrics.json` содержит настройки, контрольные суммы и результаты сравнения. Чтобы пересчитать метрики из сохранённых ответов, выполните из корня проекта:
+Файлы эксперимента находятся в `data/demo/v2_bm25/`. `inputs.jsonl` содержит исходный набор v2, `llm_raw.jsonl` и `agent_raw.jsonl` содержат ответы обеих стадий, `retrieval.jsonl` сохраняет ранжированные ID и изменения после критики, `metrics.json` содержит настройки, контрольные суммы и результаты сравнения. Чтобы пересчитать метрики из сохранённых ответов, выполните из корня проекта:
 
 ```bash
 for method in llm_raw agent_raw; do
@@ -120,16 +119,15 @@ done
 ## Ручная разметка и оценка
 
 - Участник по P023 и участник по P050 размечают по шесть claims из `data/submission/inputs.jsonl`, используя только статью и список её блоков. Результат сохраняется в `manual.jsonl` по схеме `schemas/student_annotation.schema.json`. Записи демо можно открыть после завершения самостоятельного этапа.
-- После прогона своих моделей заполняются `llm_corrected.jsonl` и `agent_corrected.jsonl` с изменениями и фактическим временем. Затем участники независимо проверяют чужие утверждения в `reviews.jsonl` и согласуют `final_annotations.jsonl`.
-- Для эксперимента на устойчивость уже подготовлены 16 черновых вариантов по восьми исходным утверждениям. При необходимости локальное восстановление: `python scripts/prepare_robustness.py`. Участники сверяют эквивалентность и заполняют `semantic_equivalence_checked` и `checked_by` в манифесте. Отдельный прогон использует те же настройки, что и исходный.
+- Однопроходные ответы находятся в `llm_raw.jsonl`. После их проверки заполняется `llm_corrected.jsonl` с правками и фактическим временем. Затем участники независимо проверяют чужие утверждения в `reviews.jsonl` и согласуют `final_annotations.jsonl`.
 - P050 можно считать контрольной статьёй только при условии, что её результаты не используются для настройки. До сравнения зафиксируйте модель, параметры и промпты.
 
 ```bash
 python scripts/check_submission.py --data-dir data/submission
-python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl
-python run.py --method agent --input data/robustness/inputs.jsonl --output data/robustness/predictions.jsonl
-python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/agent_raw.jsonl \
-  --manifest data/robustness/manifest.jsonl --variants data/robustness/predictions.jsonl
+python scripts/check_submission.py --data-dir data/submission --require-final
+python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/llm_raw.jsonl
 ```
 
-Проверка комплектности сообщает о незаполненных файлах. Оценка показывает accuracy и матрицу ошибок для вердиктов, micro-precision, micro-recall и micro-F1 для ID доказательств, а для вариантов ещё доли неизменных вердиктов и наборов ID. Пустой знаменатель представлен `null`.
+Проверка комплектности сверяет пять файлов с `inputs.jsonl`, включая схемы, покрытие ID и ссылки на блоки. Обычный режим сообщает, сколько записей ждут независимой проверки, а `--require-final` требует завершить её и согласовать итоговые метки. Метрики по `final_annotations.jsonl` публикуйте после успешной строгой проверки.
+
+В `data/robustness/` хранятся восемь пар вариантов для архивного набора v2. Их можно восстановить командой `python scripts/prepare_robustness.py`. В манифесте требуется отдельно проверить смысловую эквивалентность перед подсчётом устойчивости.
