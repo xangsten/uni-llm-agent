@@ -16,10 +16,13 @@ def terms(text):
 
 
 class RankedIndex:
-    def retrieve(self, query, top_k, max_chars):
+    def retrieve(self, query, top_k, max_chars, *, exclude=()):
         selected = []
         remaining = max_chars
+        excluded = set(exclude)
         for block, score in self.rank(query):
+            if block["bid"] in excluded:
+                continue
             size = len(block["text"]) + 160
             if size > remaining:
                 continue

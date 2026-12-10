@@ -24,6 +24,20 @@ irrelevant IDs. Your ID list must be a subset of the draft ID list. If the remai
 evidence changes what can be concluded, revise the verdict, tags, confidence and
 rationale. Explain the final decision using the retained evidence."""
 
+CRITIQUE_WITH_SEARCH = CRITIQUE + """
+You may request one more search of the full paper. Return followup_query as a
+short search query when the available evidence is insufficient to resolve a
+material part of the claim. Name the missing metrics, conditions, table, or
+comparison using likely vocabulary from the paper. Do not copy the claim as the
+query. The verdict you give now is provisional. For an insufficient verdict a
+nonempty query is required. Set followup_query to null when no search is needed."""
+
+REVISE_AFTER_SEARCH = """Reassess the claim using both the original blocks and the
+new blocks marked retrieval_round=2. The draft is the previous critic verdict.
+Check whether the new evidence fills the gap and revise the evidence IDs,
+verdict, tags, confidence and rationale as needed. Cite any supplied block
+that directly contributes to the decision. There is no further search."""
+
 
 class Ollama:
     def __init__(self, url, model, num_ctx):
@@ -32,12 +46,17 @@ class Ollama:
         self.num_ctx = num_ctx
         self.options = {"temperature": 0, "seed": 42, "num_ctx": num_ctx, "num_predict": 640}
 
-    def predict(self, instruction, instance, blocks, draft=None):
+    def predict(self, instruction, instance, blocks, draft=None, *, allow_followup=False):
         output_schema = schema("prediction").copy()
         output_schema["required"] = [key for key in output_schema["required"] if key != "instance_id"]
         output_schema["properties"] = {
             key: value for key, value in output_schema["properties"].items() if key != "instance_id"
         }
+        if allow_followup:
+            output_schema["properties"]["followup_query"] = {
+                "type": ["string", "null"], "minLength": 1, "maxLength": 500,
+            }
+            output_schema["required"].append("followup_query")
         data = {"claim": instance["claim"]["text"], "blocks": blocks}
         if draft is not None:
             data["draft"] = {key: value for key, value in draft.items() if key != "instance_id"}
@@ -60,9 +79,13 @@ class Ollama:
             raise ValueError("Ollama reached its output limit")
         content = result["message"]["content"]
         prediction = json.loads(content)
-        prediction["instance_id"] = instance["instance_id"]
-        validate("prediction", prediction)
+        if not isinstance(prediction, dict):
+            raise ValueError("Ollama must return a JSON object")
         trace = {"messages": messages, "raw_response": content,
                  "prompt_tokens": result.get("prompt_eval_count"),
                  "output_tokens": result.get("eval_count")}
+        if allow_followup:
+            trace["followup_query"] = prediction.pop("followup_query", None)
+        prediction["instance_id"] = instance["instance_id"]
+        validate("prediction", prediction)
         return prediction, trace

@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--retriever", choices=RETRIEVAL_MODES, default="bm25")
     parser.add_argument("--max-context-chars", type=int, default=9000)
     parser.add_argument("--num-ctx", type=int, default=8192)
+    parser.add_argument("--no-critic-retrieval", action="store_true",
+                        help="Disable the agent critic's optional second search")
     parser.add_argument("--resume", action="store_true", help="Reuse successful rows in the run log")
     args = parser.parse_args()
     if min(args.top_k, args.max_context_chars, args.num_ctx) <= 0:
@@ -33,10 +35,11 @@ def main():
         parser.error("input, output and log must be distinct files")
     url = args.url if "://" in args.url else "http://" + args.url
     model = Ollama(url, args.model, args.num_ctx)
-    method = {"baseline": baseline, "agent": agent}[args.method]
     settings = {"method": args.method, "model": model.model, "options": model.options,
                 "top_k": args.top_k, "max_context_chars": args.max_context_chars,
                 "retriever": args.retriever}
+    if args.method == "agent":
+        settings["critic_retrieval"] = not args.no_critic_retrieval
     inputs = index_rows(read_jsonl(args.input))
     if not inputs:
         parser.error("input file is empty")
@@ -55,6 +58,8 @@ def main():
     for saved in previous.values():
         if "settings" in saved:
             saved["settings"].setdefault("retriever", "bm25")
+            if saved["settings"].get("method") == "agent":
+                saved["settings"].setdefault("critic_retrieval", False)
     predictions, logs = [], []
     errors = 0
     for instance_id, row in inputs.items():
@@ -69,7 +74,8 @@ def main():
                 else:
                     semantic = E5(blocks, encoder)
                     indexes[path] = semantic if args.retriever == "e5" else Hybrid(BM25(blocks), semantic)
-            candidates = indexes[path].retrieve(row["claim"]["text"], args.top_k, args.max_context_chars)
+            index = indexes[path]
+            candidates = index.retrieve(row["claim"]["text"], args.top_k, args.max_context_chars)
             blocks = [block for block, _ in candidates]
             record["retrieval"] = [{"bid": block["bid"], "score": score} for block, score in candidates]
             record["context"] = blocks
@@ -77,8 +83,17 @@ def main():
             saved = previous.get(instance_id, {})
             if "result" in saved and all(saved.get(key) == value for key, value in record.items()):
                 record = saved
+            elif args.method == "agent":
+                def retrieve_more(query, exclude):
+                    return index.retrieve(query, args.top_k, args.max_context_chars, exclude=exclude)
+
+                result, _ = agent.predict(
+                    model, row, blocks, trace=record,
+                    retrieve_more=None if args.no_critic_retrieval else retrieve_more,
+                )
+                record["result"] = result
             else:
-                result, trace = method.predict(model, row, blocks)
+                result, trace = baseline.predict(model, row, blocks)
                 record.update(trace, result=result)
             predictions.append(record["result"])
             print(f"{instance_id}: {record['result']['verdict']}", flush=True)
