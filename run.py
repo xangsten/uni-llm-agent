@@ -6,7 +6,7 @@ from pathlib import Path
 from jsonschema import ValidationError
 
 from src import agent, baseline
-from src.model import Ollama
+from src.model import DEEPSEEK_MODEL, DeepSeek, Ollama
 from src.paper_loader import paper_for
 from src.retrieval import BM25, E5, E5_MODEL, E5_REVISION, RETRIEVAL_MODES, RRF_K, E5Encoder, Hybrid
 from src.validation import index_rows, read_jsonl, write_jsonl
@@ -18,10 +18,13 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--log", type=Path)
-    parser.add_argument("--model", default=os.getenv("OLLAMA_MODEL", "qwen3.5:4b"))
-    parser.add_argument("--url", default=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"))
+    parser.add_argument("--provider", choices=("ollama", "deepseek"), default="ollama")
+    parser.add_argument("--model")
+    parser.add_argument("--url", help="Ollama server URL")
     parser.add_argument("--top-k", type=int, default=8)
     parser.add_argument("--retriever", choices=RETRIEVAL_MODES, default="bm25")
+    parser.add_argument("--neighbor-window", type=int, default=0,
+                        help="Also include up to this many adjacent blocks before and after each ranked block")
     parser.add_argument("--max-context-chars", type=int, default=9000)
     parser.add_argument("--num-ctx", type=int, default=8192)
     parser.add_argument("--no-critic-retrieval", action="store_true",
@@ -30,16 +33,29 @@ def main():
     args = parser.parse_args()
     if min(args.top_k, args.max_context_chars, args.num_ctx) <= 0:
         parser.error("context limits and top-k must be positive")
+    if args.neighbor_window < 0:
+        parser.error("--neighbor-window must be nonnegative")
     log = args.log or Path("logs") / f"{args.output.stem}.jsonl"
     if len({path.resolve() for path in (args.input, args.output, log)}) != 3:
         parser.error("input, output and log must be distinct files")
-    url = args.url if "://" in args.url else "http://" + args.url
-    model = Ollama(url, args.model, args.num_ctx)
+    if args.provider == "deepseek":
+        if args.url:
+            parser.error("--url only applies to Ollama")
+        try:
+            model = DeepSeek(args.model or DEEPSEEK_MODEL)
+        except (OSError, ValueError) as error:
+            parser.exit(1, f"{error}\n")
+    else:
+        url = args.url or os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
+        url = url if "://" in url else "http://" + url
+        model = Ollama(url, args.model or os.getenv("OLLAMA_MODEL", "qwen3.5:4b"), args.num_ctx)
     settings = {"method": args.method, "model": model.model, "options": model.options,
                 "top_k": args.top_k, "max_context_chars": args.max_context_chars,
-                "retriever": args.retriever}
+                "retriever": args.retriever, "provider": args.provider,
+                "neighbor_window": args.neighbor_window}
     if args.method == "agent":
         settings["critic_retrieval"] = not args.no_critic_retrieval
+        settings["critic_profile"] = "adversarial"
     inputs = index_rows(read_jsonl(args.input))
     if not inputs:
         parser.error("input file is empty")
@@ -58,6 +74,8 @@ def main():
     for saved in previous.values():
         if "settings" in saved:
             saved["settings"].setdefault("retriever", "bm25")
+            saved["settings"].setdefault("provider", "ollama")
+            saved["settings"].setdefault("neighbor_window", 0)
             if saved["settings"].get("method") == "agent":
                 saved["settings"].setdefault("critic_retrieval", False)
     predictions, logs = [], []
@@ -75,7 +93,8 @@ def main():
                     semantic = E5(blocks, encoder)
                     indexes[path] = semantic if args.retriever == "e5" else Hybrid(BM25(blocks), semantic)
             index = indexes[path]
-            candidates = index.retrieve(row["claim"]["text"], args.top_k, args.max_context_chars)
+            candidates = index.retrieve(row["claim"]["text"], args.top_k, args.max_context_chars,
+                                        neighbor_window=args.neighbor_window)
             blocks = [block for block, _ in candidates]
             record["retrieval"] = [{"bid": block["bid"], "score": score} for block, score in candidates]
             record["context"] = blocks
@@ -85,7 +104,8 @@ def main():
                 record = saved
             elif args.method == "agent":
                 def retrieve_more(query, exclude):
-                    return index.retrieve(query, args.top_k, args.max_context_chars, exclude=exclude)
+                    return index.retrieve(query, args.top_k, args.max_context_chars, exclude=exclude,
+                                          neighbor_window=args.neighbor_window)
 
                 result, _ = agent.predict(
                     model, row, blocks, trace=record,

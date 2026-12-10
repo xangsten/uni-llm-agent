@@ -16,7 +16,7 @@ def terms(text):
 
 
 class RankedIndex:
-    def retrieve(self, query, top_k, max_chars, *, exclude=()):
+    def retrieve(self, query, top_k, max_chars, *, exclude=(), neighbor_window=0):
         selected = []
         remaining = max_chars
         excluded = set(exclude)
@@ -30,6 +30,20 @@ class RankedIndex:
             remaining -= size
             if len(selected) == top_k:
                 break
+        if neighbor_window:
+            positions = {block["bid"]: position for position, block in enumerate(self.blocks)}
+            seen = excluded | {block["bid"] for block, _ in selected}
+            for block, _ in selected.copy():
+                position = positions[block["bid"]]
+                start = max(0, position - neighbor_window)
+                end = position + neighbor_window + 1
+                for neighbor in self.blocks[start:end]:
+                    bid = neighbor["bid"]
+                    size = len(neighbor["text"]) + 160
+                    if bid not in seen and size <= remaining:
+                        selected.append((neighbor, None))
+                        seen.add(bid)
+                        remaining -= size
         return selected
 
 
@@ -106,6 +120,7 @@ class Hybrid(RankedIndex):
     def __init__(self, bm25, e5):
         self.bm25 = bm25
         self.e5 = e5
+        self.blocks = bm25.blocks
 
     def rank(self, query):
         scores = Counter()
