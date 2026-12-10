@@ -1,0 +1,411 @@
+{
+  "code_commit": "3168ba2d7483fc6f93216aa35f9d8cb3afca42bf",
+  "reference": "data/submission/manual.jsonl",
+  "reference_status": {
+    "draft": 12
+  },
+  "reference_verdicts": {
+    "warranted": 8,
+    "contradicted": 1,
+    "insufficient": 2,
+    "overclaimed": 1
+  },
+  "reference_sha256": "af2661a617c7a67570f3309090ad26bd2fd93991d2cba19581192b741aeb557d",
+  "inputs_sha256": "5a0cd8f39b42712d452dcba63b56586c9517893472ec1ae2c025adb33f098d89",
+  "starting_claims": 12,
+  "with_search": {
+    "settings": {
+      "method": "agent",
+      "model": "deepseek-flash",
+      "options": {
+        "temperature": 0,
+        "max_tokens": 640,
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "top_k": 8,
+      "max_context_chars": 9000,
+      "retriever": "hybrid",
+      "provider": "deepseek",
+      "neighbor_window": 1,
+      "critic_retrieval": true,
+      "critic_profile": "adversarial",
+      "embedding_model": "intfloat/e5-base-v2",
+      "embedding_revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "rrf_k": 60
+    },
+    "successful_claims": 12,
+    "technical_errors": {},
+    "followup_searches": 2,
+    "revisions": 2,
+    "recovered_claims": [
+      "P023_c06"
+    ],
+    "followup_searches_all_attempts": 2,
+    "overall": {
+      "verdict_accuracy": {
+        "numerator": 8,
+        "denominator": 12,
+        "value": 0.6666666666666666
+      },
+      "confusion_true_by_predicted": {
+        "warranted": {
+          "warranted": 7,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "overclaimed": {
+          "warranted": 0,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        }
+      },
+      "evidence_micro_precision": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667
+      },
+      "evidence_micro_recall": {
+        "numerator": 17,
+        "denominator": 26,
+        "value": 0.6538461538461539
+      },
+      "evidence_micro_f1": {
+        "numerator": 34,
+        "denominator": 56,
+        "value": 0.6071428571428571
+      },
+      "evidence_exact_match": {
+        "numerator": 0,
+        "denominator": 12,
+        "value": 0.0
+      }
+    },
+    "by_paper": {
+      "P023": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 13,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 11,
+          "value": 0.7272727272727273
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 24,
+          "value": 0.6666666666666666
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "P050": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 9,
+          "denominator": 17,
+          "value": 0.5294117647058824
+        },
+        "evidence_micro_recall": {
+          "numerator": 9,
+          "denominator": 15,
+          "value": 0.6
+        },
+        "evidence_micro_f1": {
+          "numerator": 18,
+          "denominator": 32,
+          "value": 0.5625
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "without_search": {
+    "settings": {
+      "method": "agent",
+      "model": "deepseek-flash",
+      "options": {
+        "temperature": 0,
+        "max_tokens": 640,
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "top_k": 8,
+      "max_context_chars": 9000,
+      "retriever": "hybrid",
+      "provider": "deepseek",
+      "neighbor_window": 1,
+      "critic_retrieval": false,
+      "critic_profile": "adversarial",
+      "embedding_model": "intfloat/e5-base-v2",
+      "embedding_revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "rrf_k": 60
+    },
+    "successful_claims": 12,
+    "technical_errors": {},
+    "followup_searches": 0,
+    "revisions": 0,
+    "recovered_claims": [
+      "P023_c06"
+    ],
+    "followup_searches_all_attempts": 0,
+    "overall": {
+      "verdict_accuracy": {
+        "numerator": 8,
+        "denominator": 12,
+        "value": 0.6666666666666666
+      },
+      "confusion_true_by_predicted": {
+        "warranted": {
+          "warranted": 7,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "overclaimed": {
+          "warranted": 0,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "warranted": 0,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "warranted": 1,
+          "overclaimed": 1,
+          "contradicted": 0,
+          "insufficient": 0
+        }
+      },
+      "evidence_micro_precision": {
+        "numerator": 16,
+        "denominator": 27,
+        "value": 0.5925925925925926
+      },
+      "evidence_micro_recall": {
+        "numerator": 16,
+        "denominator": 26,
+        "value": 0.6153846153846154
+      },
+      "evidence_micro_f1": {
+        "numerator": 32,
+        "denominator": 53,
+        "value": 0.6037735849056604
+      },
+      "evidence_exact_match": {
+        "numerator": 1,
+        "denominator": 12,
+        "value": 0.08333333333333333
+      }
+    },
+    "by_paper": {
+      "P023": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 11,
+          "value": 0.7272727272727273
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 23,
+          "value": 0.6956521739130435
+        },
+        "evidence_exact_match": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        }
+      },
+      "P050": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 30,
+          "value": 0.5333333333333333
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      }
+    }
+  },
+  "provider_model": "deepseek-flash",
+  "paired_claims": 12,
+  "logged_api_completions": 42,
+  "prompt_tokens": 116750,
+  "output_tokens": 6023
+}
