@@ -1,8 +1,10 @@
-"""Regenerate the archived v2 robustness variants for review before scoring."""
+"""Generate whitespace and claim variants for human review before scoring."""
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
+from textwrap import fill
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -44,25 +46,60 @@ PARAPHRASES = {
     ),
 }
 
+STUDY_PARAPHRASES = {
+    "P023_c01": "For each of the five models tested on D-GARA-152, task success was higher "
+    "without interruptions than with them.",
+    "P023_c02": "With screenshots and XML, the task success rates of Gemini2.5-flash were "
+    "80.26% in uninterrupted runs and 68.42% in runs with interruptions.",
+    "P023_c05": "Averaged over the five tested models, task success with interruptions "
+    "was more than 17.5 percentage points lower than task success without interruptions.",
+    "P023_c06": "D-GARA-152 provides English and Chinese evaluation and includes "
+    "152 tasks spanning seven Android applications.",
+    "P050_c01": "For the same four open-source models tested on ARC-Challenge, the mean "
+    "Spearman rank correlation across prompt templates increased from roughly 0.30 to "
+    "roughly 0.92 when an LLM judge replaced heuristic evaluation.",
+    "P050_candidate02": "On MATH, changing the prompt template affected accuracy and model "
+    "rankings about as little with the symbolic-equivalence heuristic as with the LLM judge.",
+    "P050_candidate03": "The results of LLM-as-a-Judge evaluations remain robust when a different "
+    "model acts as the judge.",
+    "P050_candidate07": "For NarrativeQA scored by the heuristic, the Spearman correlations "
+    "between model rankings under different prompt templates averaged roughly 0.40.",
+}
+
 
 def main():
-    directory = ROOT / "data/robustness"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", action="store_true", help="Use the current submission claims")
+    args = parser.parse_args()
+    directory = ROOT / ("data/study/robustness" if args.study else "data/robustness")
     manifest_path = directory / "manifest.jsonl"
-    existing = index_rows(read_jsonl(manifest_path), "variant_instance_id")
+    existing = index_rows(read_jsonl(manifest_path), "variant_instance_id") if manifest_path.exists() else {}
     if any(row["semantic_equivalence_checked"] for row in existing.values()):
         raise SystemExit("The manifest contains reviewed variants. Keep those reviewed files for scoring.")
-    inputs = index_rows(read_jsonl(ROOT / "data/demo/v2_bm25/inputs.jsonl"))
+    inputs = index_rows(read_jsonl(ROOT / ("data/submission/inputs.jsonl" if args.study
+                                         else "data/demo/v2_bm25/inputs.jsonl")))
+    paraphrases = STUDY_PARAPHRASES if args.study else PARAPHRASES
     variants, manifest = [], []
     formatted = {}
-    for ident, text in PARAPHRASES.items():
+    for ident, text in paraphrases.items():
         row = inputs[ident]
         paper_id = row["paper_id"]
         if paper_id not in formatted:
             paper = paper_for(row)
-            target = directory / "papers" / f"{paper_id}_formatted.json"
+            target = ROOT / "data/robustness/papers" / f"{paper_id}_study_formatted.json" if args.study else (
+                directory / "papers" / f"{paper_id}_formatted.json"
+            )
             target.parent.mkdir(parents=True, exist_ok=True)
             blocks = [{**block, "text": re.sub(r"[ \t]+", "  ", block["text"])}
                       for block in paper["blocks"]]
+            if args.study:
+                # Wrap prose without touching table rows or any non-whitespace character.
+                blocks = [
+                    {**block, "text": "\n".join(fill(line, width=76, break_long_words=False,
+                        break_on_hyphens=False) for line in block["text"].split("\n"))}
+                    if block["kind"] == "text" else block
+                    for block in blocks
+                ]
             target.write_text(json.dumps({**paper, "blocks": blocks}, ensure_ascii=False, indent=2)
                               + "\n", encoding="utf-8")
             formatted[paper_id] = str(target.relative_to(ROOT))
@@ -77,7 +114,7 @@ def main():
                              "checked_by": None})
     write_jsonl(directory / "inputs.jsonl", variants)
     write_jsonl(manifest_path, manifest)
-    print(f"{len(variants)} draft variants over {len(PARAPHRASES)} claims")
+    print(f"{len(variants)} draft variants over {len(paraphrases)} claims")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3699 @@
+{
+  "reference": "data/submission/final_annotations.jsonl",
+  "reference_sha256": "71952d297a50545f3dcb04f6edc74a45a6e8e4eb09327900d6deed45abed7afb",
+  "inputs_sha256": "5a0cd8f39b42712d452dcba63b56586c9517893472ec1ae2c025adb33f098d89",
+  "prediction_quality": {
+    "all": {
+      "baseline_bm25": {
+        "verdict_accuracy": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.45588235294117646,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 9,
+            "true_positive": 7,
+            "false_positive": 2,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 7,
+              "denominator": 9,
+              "value": 0.7777777777777778
+            },
+            "recall": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "f1": {
+              "numerator": 14,
+              "denominator": 17,
+              "value": 0.8235294117647058
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 3,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 7,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 1
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 16,
+          "denominator": 29,
+          "value": 0.5517241379310345
+        },
+        "evidence_micro_recall": {
+          "numerator": 16,
+          "denominator": 26,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_f1": {
+          "numerator": 32,
+          "denominator": 55,
+          "value": 0.5818181818181818
+        },
+        "evidence_exact_match": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        }
+      },
+      "baseline_e5": {
+        "verdict_accuracy": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "verdict_macro_f1": 0.4852941176470588,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 9,
+            "true_positive": 8,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            },
+            "recall": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 16,
+              "denominator": 17,
+              "value": 0.9411764705882353
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 2,
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 3,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 8,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 2,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 16,
+          "denominator": 26,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_recall": {
+          "numerator": 16,
+          "denominator": 26,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_f1": {
+          "numerator": 32,
+          "denominator": 52,
+          "value": 0.6153846153846154
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        }
+      },
+      "baseline_hybrid": {
+        "verdict_accuracy": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75
+        },
+        "verdict_macro_f1": 0.4722222222222222,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 10,
+            "true_positive": 8,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 8,
+              "denominator": 10,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 16,
+              "denominator": 18,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 8,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 16,
+          "denominator": 29,
+          "value": 0.5517241379310345
+        },
+        "evidence_micro_recall": {
+          "numerator": 16,
+          "denominator": 26,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_f1": {
+          "numerator": 32,
+          "denominator": 55,
+          "value": 0.5818181818181818
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        }
+      },
+      "agent_without_search": {
+        "verdict_accuracy": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.31875,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 8,
+            "true_positive": 7,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "recall": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "f1": {
+              "numerator": 14,
+              "denominator": 16,
+              "value": 0.875
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 4,
+            "true_positive": 1,
+            "false_positive": 3,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 4,
+              "value": 0.25
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 5,
+              "value": 0.4
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 7,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 16,
+          "denominator": 27,
+          "value": 0.5925925925925926
+        },
+        "evidence_micro_recall": {
+          "numerator": 16,
+          "denominator": 26,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_f1": {
+          "numerator": 32,
+          "denominator": 53,
+          "value": 0.6037735849056604
+        },
+        "evidence_exact_match": {
+          "numerator": 1,
+          "denominator": 12,
+          "value": 0.08333333333333333
+        }
+      },
+      "agent_with_search": {
+        "verdict_accuracy": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.31875,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 8,
+            "true_positive": 7,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "recall": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "f1": {
+              "numerator": 14,
+              "denominator": 16,
+              "value": 0.875
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 4,
+            "true_positive": 1,
+            "false_positive": 3,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 4,
+              "value": 0.25
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 5,
+              "value": 0.4
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 7,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 17,
+          "denominator": 30,
+          "value": 0.5666666666666667
+        },
+        "evidence_micro_recall": {
+          "numerator": 17,
+          "denominator": 26,
+          "value": 0.6538461538461539
+        },
+        "evidence_micro_f1": {
+          "numerator": 34,
+          "denominator": 56,
+          "value": 0.6071428571428571
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0.0
+        }
+      },
+      "legacy_baseline": {
+        "verdict_accuracy": {
+          "numerator": 7,
+          "denominator": 12,
+          "value": 0.5833333333333334
+        },
+        "verdict_macro_f1": 0.19444444444444445,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 8,
+            "predicted": 10,
+            "true_positive": 7,
+            "false_positive": 3,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 7,
+              "denominator": 10,
+              "value": 0.7
+            },
+            "recall": {
+              "numerator": 7,
+              "denominator": 8,
+              "value": 0.875
+            },
+            "f1": {
+              "numerator": 14,
+              "denominator": 18,
+              "value": 0.7777777777777778
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 7,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 14,
+          "denominator": 20,
+          "value": 0.7
+        },
+        "evidence_micro_recall": {
+          "numerator": 14,
+          "denominator": 26,
+          "value": 0.5384615384615384
+        },
+        "evidence_micro_f1": {
+          "numerator": 28,
+          "denominator": 46,
+          "value": 0.6086956521739131
+        },
+        "evidence_exact_match": {
+          "numerator": 5,
+          "denominator": 12,
+          "value": 0.4166666666666667
+        }
+      }
+    },
+    "P023": {
+      "baseline_bm25": {
+        "verdict_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "verdict_macro_f1": 0.25,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "recall": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "f1": {
+              "numerator": 6,
+              "denominator": 8,
+              "value": 0.75
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 1
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 7,
+          "denominator": 14,
+          "value": 0.5
+        },
+        "evidence_micro_recall": {
+          "numerator": 7,
+          "denominator": 11,
+          "value": 0.6363636363636364
+        },
+        "evidence_micro_f1": {
+          "numerator": 14,
+          "denominator": 25,
+          "value": 0.56
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "baseline_e5": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.2962962962962963,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 7,
+          "denominator": 12,
+          "value": 0.5833333333333334
+        },
+        "evidence_micro_recall": {
+          "numerator": 7,
+          "denominator": 11,
+          "value": 0.6363636363636364
+        },
+        "evidence_micro_f1": {
+          "numerator": 14,
+          "denominator": 23,
+          "value": 0.6086956521739131
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "baseline_hybrid": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.2962962962962963,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 13,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 11,
+          "value": 0.7272727272727273
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 24,
+          "value": 0.6666666666666666
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "agent_without_search": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.25,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 2,
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.6666666666666666
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 11,
+          "value": 0.7272727272727273
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 23,
+          "value": 0.6956521739130435
+        },
+        "evidence_exact_match": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        }
+      },
+      "agent_with_search": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.25,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 2,
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 13,
+          "value": 0.6153846153846154
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 11,
+          "value": 0.7272727272727273
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 24,
+          "value": 0.6666666666666666
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "legacy_baseline": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.2962962962962963,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "contradicted": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 7,
+          "denominator": 9,
+          "value": 0.7777777777777778
+        },
+        "evidence_micro_recall": {
+          "numerator": 7,
+          "denominator": 11,
+          "value": 0.6363636363636364
+        },
+        "evidence_micro_f1": {
+          "numerator": 14,
+          "denominator": 20,
+          "value": 0.7
+        },
+        "evidence_exact_match": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        }
+      }
+    },
+    "P050": {
+      "baseline_bm25": {
+        "verdict_accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "verdict_macro_f1": 0.6296296296296297,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 9,
+          "denominator": 15,
+          "value": 0.6
+        },
+        "evidence_micro_recall": {
+          "numerator": 9,
+          "denominator": 15,
+          "value": 0.6
+        },
+        "evidence_micro_f1": {
+          "numerator": 18,
+          "denominator": 30,
+          "value": 0.6
+        },
+        "evidence_exact_match": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        }
+      },
+      "baseline_e5": {
+        "verdict_accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "verdict_macro_f1": 0.5,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 4,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 1,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 9,
+          "denominator": 14,
+          "value": 0.6428571428571429
+        },
+        "evidence_micro_recall": {
+          "numerator": 9,
+          "denominator": 15,
+          "value": 0.6
+        },
+        "evidence_micro_f1": {
+          "numerator": 18,
+          "denominator": 29,
+          "value": 0.6206896551724138
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "baseline_hybrid": {
+        "verdict_accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "verdict_macro_f1": 0.6296296296296297,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 4,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 9,
+              "value": 0.8888888888888888
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 4,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 16,
+          "value": 0.5
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 31,
+          "value": 0.5161290322580645
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "agent_without_search": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.4722222222222222,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "recall": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "f1": {
+              "numerator": 6,
+              "denominator": 8,
+              "value": 0.75
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 2,
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333
+        },
+        "evidence_micro_recall": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333
+        },
+        "evidence_micro_f1": {
+          "numerator": 16,
+          "denominator": 30,
+          "value": 0.5333333333333333
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "agent_with_search": {
+        "verdict_accuracy": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "verdict_macro_f1": 0.4722222222222222,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 4,
+            "true_positive": 3,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "recall": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "f1": {
+              "numerator": 6,
+              "denominator": 8,
+              "value": 0.75
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 2,
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 0,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 9,
+          "denominator": 17,
+          "value": 0.5294117647058824
+        },
+        "evidence_micro_recall": {
+          "numerator": 9,
+          "denominator": 15,
+          "value": 0.6
+        },
+        "evidence_micro_f1": {
+          "numerator": 18,
+          "denominator": 32,
+          "value": 0.5625
+        },
+        "evidence_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        }
+      },
+      "legacy_baseline": {
+        "verdict_accuracy": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "verdict_macro_f1": 0.2222222222222222,
+        "verdict_by_class": {
+          "warranted": {
+            "support": 4,
+            "predicted": 5,
+            "true_positive": 3,
+            "false_positive": 2,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 3,
+              "denominator": 5,
+              "value": 0.6
+            },
+            "recall": {
+              "numerator": 3,
+              "denominator": 4,
+              "value": 0.75
+            },
+            "f1": {
+              "numerator": 6,
+              "denominator": 9,
+              "value": 0.6666666666666666
+            }
+          },
+          "overclaimed": {
+            "support": 1,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "contradicted": {
+            "support": 0,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "insufficient": {
+            "support": 1,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        },
+        "confusion_true_by_predicted": {
+          "warranted": {
+            "warranted": 3,
+            "overclaimed": 1,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "overclaimed": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "contradicted": {
+            "warranted": 0,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          },
+          "insufficient": {
+            "warranted": 1,
+            "overclaimed": 0,
+            "contradicted": 0,
+            "insufficient": 0
+          }
+        },
+        "evidence_micro_precision": {
+          "numerator": 7,
+          "denominator": 11,
+          "value": 0.6363636363636364
+        },
+        "evidence_micro_recall": {
+          "numerator": 7,
+          "denominator": 15,
+          "value": 0.4666666666666667
+        },
+        "evidence_micro_f1": {
+          "numerator": 14,
+          "denominator": 26,
+          "value": 0.5384615384615384
+        },
+        "evidence_exact_match": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "retrieval_quality": {
+    "all": {
+      "bm25": {
+        "recall@1": {
+          "micro": {
+            "numerator": 4,
+            "denominator": 26,
+            "value": 0.15384615384615385
+          },
+          "macro": 0.1875,
+          "macro_claims": 12
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 13,
+            "denominator": 26,
+            "value": 0.5
+          },
+          "macro": 0.5763888888888888,
+          "macro_claims": 12
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "macro": 0.7152777777777778,
+          "macro_claims": 12
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "macro": 0.7152777777777778,
+          "macro_claims": 12
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 19,
+            "denominator": 26,
+            "value": 0.7307692307692307
+          },
+          "macro": 0.7361111111111112,
+          "macro_claims": 12
+        }
+      },
+      "e5": {
+        "recall@1": {
+          "micro": {
+            "numerator": 5,
+            "denominator": 26,
+            "value": 0.19230769230769232
+          },
+          "macro": 0.20833333333333334,
+          "macro_claims": 12
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 12,
+            "denominator": 26,
+            "value": 0.46153846153846156
+          },
+          "macro": 0.5347222222222222,
+          "macro_claims": 12
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 13,
+            "denominator": 26,
+            "value": 0.5
+          },
+          "macro": 0.6180555555555556,
+          "macro_claims": 12
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 15,
+            "denominator": 26,
+            "value": 0.5769230769230769
+          },
+          "macro": 0.6666666666666666,
+          "macro_claims": 12
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "macro": 0.7569444444444444,
+          "macro_claims": 12
+        }
+      },
+      "hybrid": {
+        "recall@1": {
+          "micro": {
+            "numerator": 7,
+            "denominator": 26,
+            "value": 0.2692307692307692
+          },
+          "macro": 0.3611111111111111,
+          "macro_claims": 12
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 13,
+            "denominator": 26,
+            "value": 0.5
+          },
+          "macro": 0.5763888888888888,
+          "macro_claims": 12
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 18,
+            "denominator": 26,
+            "value": 0.6923076923076923
+          },
+          "macro": 0.7708333333333334,
+          "macro_claims": 12
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 19,
+            "denominator": 26,
+            "value": 0.7307692307692307
+          },
+          "macro": 0.7986111111111112,
+          "macro_claims": 12
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 21,
+            "denominator": 26,
+            "value": 0.8076923076923077
+          },
+          "macro": 0.8402777777777778,
+          "macro_claims": 12
+        }
+      }
+    },
+    "P023": {
+      "bm25": {
+        "recall@1": {
+          "micro": {
+            "numerator": 1,
+            "denominator": 11,
+            "value": 0.09090909090909091
+          },
+          "macro": 0.16666666666666666,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 6,
+            "denominator": 11,
+            "value": 0.5454545454545454
+          },
+          "macro": 0.6388888888888888,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 11,
+            "value": 0.7272727272727273
+          },
+          "macro": 0.7361111111111112,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 11,
+            "value": 0.7272727272727273
+          },
+          "macro": 0.7361111111111112,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 9,
+            "denominator": 11,
+            "value": 0.8181818181818182
+          },
+          "macro": 0.7777777777777778,
+          "macro_claims": 6
+        }
+      },
+      "e5": {
+        "recall@1": {
+          "micro": {
+            "numerator": 2,
+            "denominator": 11,
+            "value": 0.18181818181818182
+          },
+          "macro": 0.20833333333333334,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 5,
+            "denominator": 11,
+            "value": 0.45454545454545453
+          },
+          "macro": 0.5833333333333334,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 6,
+            "denominator": 11,
+            "value": 0.5454545454545454
+          },
+          "macro": 0.75,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 7,
+            "denominator": 11,
+            "value": 0.6363636363636364
+          },
+          "macro": 0.8055555555555556,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 11,
+            "value": 0.7272727272727273
+          },
+          "macro": 0.8472222222222222,
+          "macro_claims": 6
+        }
+      },
+      "hybrid": {
+        "recall@1": {
+          "micro": {
+            "numerator": 4,
+            "denominator": 11,
+            "value": 0.36363636363636365
+          },
+          "macro": 0.5416666666666666,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 5,
+            "denominator": 11,
+            "value": 0.45454545454545453
+          },
+          "macro": 0.5833333333333334,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 11,
+            "value": 0.7272727272727273
+          },
+          "macro": 0.8472222222222222,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 9,
+            "denominator": 11,
+            "value": 0.8181818181818182
+          },
+          "macro": 0.9027777777777778,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 11,
+            "value": 0.9090909090909091
+          },
+          "macro": 0.9444444444444444,
+          "macro_claims": 6
+        }
+      }
+    },
+    "P050": {
+      "bm25": {
+        "recall@1": {
+          "micro": {
+            "numerator": 3,
+            "denominator": 15,
+            "value": 0.2
+          },
+          "macro": 0.20833333333333334,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 7,
+            "denominator": 15,
+            "value": 0.4666666666666667
+          },
+          "macro": 0.5138888888888888,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6944444444444444,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6944444444444444,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6944444444444444,
+          "macro_claims": 6
+        }
+      },
+      "e5": {
+        "recall@1": {
+          "micro": {
+            "numerator": 3,
+            "denominator": 15,
+            "value": 0.2
+          },
+          "macro": 0.20833333333333334,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 7,
+            "denominator": 15,
+            "value": 0.4666666666666667
+          },
+          "macro": 0.4861111111111111,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 7,
+            "denominator": 15,
+            "value": 0.4666666666666667
+          },
+          "macro": 0.4861111111111111,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 15,
+            "value": 0.5333333333333333
+          },
+          "macro": 0.5277777777777778,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6666666666666666,
+          "macro_claims": 6
+        }
+      },
+      "hybrid": {
+        "recall@1": {
+          "micro": {
+            "numerator": 3,
+            "denominator": 15,
+            "value": 0.2
+          },
+          "macro": 0.18055555555555555,
+          "macro_claims": 6
+        },
+        "recall@3": {
+          "micro": {
+            "numerator": 8,
+            "denominator": 15,
+            "value": 0.5333333333333333
+          },
+          "macro": 0.5694444444444444,
+          "macro_claims": 6
+        },
+        "recall@5": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6944444444444444,
+          "macro_claims": 6
+        },
+        "recall@8": {
+          "micro": {
+            "numerator": 10,
+            "denominator": 15,
+            "value": 0.6666666666666666
+          },
+          "macro": 0.6944444444444444,
+          "macro_claims": 6
+        },
+        "context_recall": {
+          "micro": {
+            "numerator": 11,
+            "denominator": 15,
+            "value": 0.7333333333333333
+          },
+          "macro": 0.7361111111111112,
+          "macro_claims": 6
+        }
+      }
+    }
+  },
+  "human_correction_audit": {
+    "baseline": {
+      "correction_records": 12,
+      "confirmed_human_records": 0,
+      "verdict_changes": 5,
+      "evidence_set_changes": 7,
+      "evidence_added": 12,
+      "evidence_removed": 6,
+      "rationale_changes": 12,
+      "confirmed_timed_records": 0,
+      "recorded_minutes": 0
+    },
+    "agent": {
+      "correction_records": 0,
+      "confirmed_human_records": 0,
+      "verdict_changes": 0,
+      "evidence_set_changes": 0,
+      "evidence_added": 0,
+      "evidence_removed": 0,
+      "rationale_changes": 0,
+      "confirmed_timed_records": 0,
+      "recorded_minutes": 0
+    }
+  },
+  "robustness": {
+    "status": "provisional",
+    "unreviewed_variants": [
+      "P023_c01__claim_paraphrase",
+      "P023_c01__article_format",
+      "P023_c02__claim_paraphrase",
+      "P023_c02__article_format",
+      "P023_c05__claim_paraphrase",
+      "P023_c05__article_format",
+      "P023_c06__claim_paraphrase",
+      "P023_c06__article_format",
+      "P050_c01__claim_paraphrase",
+      "P050_c01__article_format",
+      "P050_candidate02__claim_paraphrase",
+      "P050_candidate02__article_format",
+      "P050_candidate03__claim_paraphrase",
+      "P050_candidate03__article_format",
+      "P050_candidate07__claim_paraphrase",
+      "P050_candidate07__article_format"
+    ],
+    "metrics": {
+      "article_format": {
+        "original": {
+          "verdict_accuracy": {
+            "numerator": 4,
+            "denominator": 8,
+            "value": 0.5
+          },
+          "verdict_macro_f1": 0.2875,
+          "verdict_by_class": {
+            "warranted": {
+              "support": 4,
+              "predicted": 4,
+              "true_positive": 3,
+              "false_positive": 1,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "recall": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "f1": {
+                "numerator": 6,
+                "denominator": 8,
+                "value": 0.75
+              }
+            },
+            "overclaimed": {
+              "support": 1,
+              "predicted": 4,
+              "true_positive": 1,
+              "false_positive": 3,
+              "false_negative": 0,
+              "precision": {
+                "numerator": 1,
+                "denominator": 4,
+                "value": 0.25
+              },
+              "recall": {
+                "numerator": 1,
+                "denominator": 1,
+                "value": 1.0
+              },
+              "f1": {
+                "numerator": 2,
+                "denominator": 5,
+                "value": 0.4
+              }
+            },
+            "contradicted": {
+              "support": 1,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              }
+            },
+            "insufficient": {
+              "support": 2,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 2,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            }
+          },
+          "confusion_true_by_predicted": {
+            "warranted": {
+              "warranted": 3,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "evidence_micro_precision": {
+            "numerator": 11,
+            "denominator": 20,
+            "value": 0.55
+          },
+          "evidence_micro_recall": {
+            "numerator": 11,
+            "denominator": 20,
+            "value": 0.55
+          },
+          "evidence_micro_f1": {
+            "numerator": 22,
+            "denominator": 40,
+            "value": 0.55
+          },
+          "evidence_exact_match": {
+            "numerator": 0,
+            "denominator": 8,
+            "value": 0.0
+          }
+        },
+        "variant": {
+          "verdict_accuracy": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "verdict_macro_f1": 0.38888888888888884,
+          "verdict_by_class": {
+            "warranted": {
+              "support": 4,
+              "predicted": 5,
+              "true_positive": 4,
+              "false_positive": 1,
+              "false_negative": 0,
+              "precision": {
+                "numerator": 4,
+                "denominator": 5,
+                "value": 0.8
+              },
+              "recall": {
+                "numerator": 4,
+                "denominator": 4,
+                "value": 1.0
+              },
+              "f1": {
+                "numerator": 8,
+                "denominator": 9,
+                "value": 0.8888888888888888
+              }
+            },
+            "overclaimed": {
+              "support": 1,
+              "predicted": 2,
+              "true_positive": 1,
+              "false_positive": 1,
+              "false_negative": 0,
+              "precision": {
+                "numerator": 1,
+                "denominator": 2,
+                "value": 0.5
+              },
+              "recall": {
+                "numerator": 1,
+                "denominator": 1,
+                "value": 1.0
+              },
+              "f1": {
+                "numerator": 2,
+                "denominator": 3,
+                "value": 0.6666666666666666
+              }
+            },
+            "contradicted": {
+              "support": 1,
+              "predicted": 1,
+              "true_positive": 0,
+              "false_positive": 1,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            },
+            "insufficient": {
+              "support": 2,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 2,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            }
+          },
+          "confusion_true_by_predicted": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 0
+            }
+          },
+          "evidence_micro_precision": {
+            "numerator": 12,
+            "denominator": 21,
+            "value": 0.5714285714285714
+          },
+          "evidence_micro_recall": {
+            "numerator": 12,
+            "denominator": 20,
+            "value": 0.6
+          },
+          "evidence_micro_f1": {
+            "numerator": 24,
+            "denominator": 41,
+            "value": 0.5853658536585366
+          },
+          "evidence_exact_match": {
+            "numerator": 1,
+            "denominator": 8,
+            "value": 0.125
+          }
+        },
+        "quality_delta": {
+          "verdict_accuracy": 0.125,
+          "evidence_micro_precision": 0.021428571428571352,
+          "evidence_micro_recall": 0.04999999999999993,
+          "evidence_micro_f1": 0.035365853658536506,
+          "evidence_exact_match": 0.125
+        },
+        "verdict_stability": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "evidence_stability": {
+          "numerator": 1,
+          "denominator": 8,
+          "value": 0.125
+        },
+        "evidence_mean_jaccard": 0.5833333333333334
+      },
+      "claim_paraphrase": {
+        "original": {
+          "verdict_accuracy": {
+            "numerator": 4,
+            "denominator": 8,
+            "value": 0.5
+          },
+          "verdict_macro_f1": 0.2875,
+          "verdict_by_class": {
+            "warranted": {
+              "support": 4,
+              "predicted": 4,
+              "true_positive": 3,
+              "false_positive": 1,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "recall": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "f1": {
+                "numerator": 6,
+                "denominator": 8,
+                "value": 0.75
+              }
+            },
+            "overclaimed": {
+              "support": 1,
+              "predicted": 4,
+              "true_positive": 1,
+              "false_positive": 3,
+              "false_negative": 0,
+              "precision": {
+                "numerator": 1,
+                "denominator": 4,
+                "value": 0.25
+              },
+              "recall": {
+                "numerator": 1,
+                "denominator": 1,
+                "value": 1.0
+              },
+              "f1": {
+                "numerator": 2,
+                "denominator": 5,
+                "value": 0.4
+              }
+            },
+            "contradicted": {
+              "support": 1,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              }
+            },
+            "insufficient": {
+              "support": 2,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 2,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            }
+          },
+          "confusion_true_by_predicted": {
+            "warranted": {
+              "warranted": 3,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "evidence_micro_precision": {
+            "numerator": 11,
+            "denominator": 20,
+            "value": 0.55
+          },
+          "evidence_micro_recall": {
+            "numerator": 11,
+            "denominator": 20,
+            "value": 0.55
+          },
+          "evidence_micro_f1": {
+            "numerator": 22,
+            "denominator": 40,
+            "value": 0.55
+          },
+          "evidence_exact_match": {
+            "numerator": 0,
+            "denominator": 8,
+            "value": 0.0
+          }
+        },
+        "variant": {
+          "verdict_accuracy": {
+            "numerator": 4,
+            "denominator": 8,
+            "value": 0.5
+          },
+          "verdict_macro_f1": 0.3125,
+          "verdict_by_class": {
+            "warranted": {
+              "support": 4,
+              "predicted": 4,
+              "true_positive": 3,
+              "false_positive": 1,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "recall": {
+                "numerator": 3,
+                "denominator": 4,
+                "value": 0.75
+              },
+              "f1": {
+                "numerator": 6,
+                "denominator": 8,
+                "value": 0.75
+              }
+            },
+            "overclaimed": {
+              "support": 1,
+              "predicted": 3,
+              "true_positive": 1,
+              "false_positive": 2,
+              "false_negative": 0,
+              "precision": {
+                "numerator": 1,
+                "denominator": 3,
+                "value": 0.3333333333333333
+              },
+              "recall": {
+                "numerator": 1,
+                "denominator": 1,
+                "value": 1.0
+              },
+              "f1": {
+                "numerator": 2,
+                "denominator": 4,
+                "value": 0.5
+              }
+            },
+            "contradicted": {
+              "support": 1,
+              "predicted": 1,
+              "true_positive": 0,
+              "false_positive": 1,
+              "false_negative": 1,
+              "precision": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 1,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            },
+            "insufficient": {
+              "support": 2,
+              "predicted": 0,
+              "true_positive": 0,
+              "false_positive": 0,
+              "false_negative": 2,
+              "precision": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "recall": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              },
+              "f1": {
+                "numerator": 0,
+                "denominator": 2,
+                "value": 0.0
+              }
+            }
+          },
+          "confusion_true_by_predicted": {
+            "warranted": {
+              "warranted": 3,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 0
+            }
+          },
+          "evidence_micro_precision": {
+            "numerator": 12,
+            "denominator": 25,
+            "value": 0.48
+          },
+          "evidence_micro_recall": {
+            "numerator": 12,
+            "denominator": 20,
+            "value": 0.6
+          },
+          "evidence_micro_f1": {
+            "numerator": 24,
+            "denominator": 45,
+            "value": 0.5333333333333333
+          },
+          "evidence_exact_match": {
+            "numerator": 0,
+            "denominator": 8,
+            "value": 0.0
+          }
+        },
+        "quality_delta": {
+          "verdict_accuracy": 0.0,
+          "evidence_micro_precision": -0.07000000000000006,
+          "evidence_micro_recall": 0.04999999999999993,
+          "evidence_micro_f1": -0.01666666666666672,
+          "evidence_exact_match": 0.0
+        },
+        "verdict_stability": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875
+        },
+        "evidence_stability": {
+          "numerator": 4,
+          "denominator": 8,
+          "value": 0.5
+        },
+        "evidence_mean_jaccard": 0.71875
+      }
+    }
+  }
+}

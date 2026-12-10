@@ -1,0 +1,94 @@
+{
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "pricing_as_of": "2026-12-10",
+  "usd_per_million_tokens": {
+    "off_peak": {
+      "cache_hit": 0.003,
+      "cache_miss": 0.15,
+      "output": 0.6
+    },
+    "peak": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    }
+  },
+  "basis": "Illustrative estimate of logged completions only; no billing statement used.",
+  "phases": {
+    "paired_hybrid_ablation": {
+      "distinct_logged_completions": 42,
+      "provider_models": [
+        "deepseek-flash"
+      ],
+      "prompt_tokens": 116750,
+      "prompt_cache_hit_tokens": 18176,
+      "prompt_cache_miss_tokens": 98574,
+      "output_tokens": 6023,
+      "responses_with_cache_usage": 42,
+      "estimated_cost_usd": {
+        "off_peak": 0.018454,
+        "peak": 0.036909
+      }
+    },
+    "baseline_bm25": {
+      "distinct_logged_completions": 12,
+      "provider_models": [
+        "deepseek-flash"
+      ],
+      "prompt_tokens": 30173,
+      "prompt_cache_hit_tokens": 6272,
+      "prompt_cache_miss_tokens": 23901,
+      "output_tokens": 1594,
+      "responses_with_cache_usage": 12,
+      "estimated_cost_usd": {
+        "off_peak": 0.00456,
+        "peak": 0.009121
+      }
+    },
+    "baseline_e5": {
+      "distinct_logged_completions": 12,
+      "provider_models": [
+        "deepseek-flash"
+      ],
+      "prompt_tokens": 29300,
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 22772,
+      "output_tokens": 1443,
+      "responses_with_cache_usage": 12,
+      "estimated_cost_usd": {
+        "off_peak": 0.004301,
+        "peak": 0.008602
+      }
+    },
+    "robustness_variants": {
+      "distinct_logged_completions": 37,
+      "provider_models": [
+        "deepseek-flash"
+      ],
+      "prompt_tokens": 118679,
+      "prompt_cache_hit_tokens": 16256,
+      "prompt_cache_miss_tokens": 102423,
+      "output_tokens": 5458,
+      "responses_with_cache_usage": 37,
+      "estimated_cost_usd": {
+        "off_peak": 0.018687,
+        "peak": 0.037374
+      }
+    }
+  },
+  "all": {
+    "distinct_logged_completions": 103,
+    "provider_models": [
+      "deepseek-flash"
+    ],
+    "prompt_tokens": 294902,
+    "prompt_cache_hit_tokens": 47232,
+    "prompt_cache_miss_tokens": 247670,
+    "output_tokens": 14518,
+    "responses_with_cache_usage": 103,
+    "estimated_cost_usd": {
+      "off_peak": 0.046003,
+      "peak": 0.092006
+    }
+  }
+}
