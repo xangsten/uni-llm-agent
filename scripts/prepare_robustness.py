@@ -71,7 +71,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", action="store_true", help="Use the current submission claims")
     args = parser.parse_args()
-    directory = ROOT / ("data/study/robustness" if args.study else "data/robustness")
+    directory = ROOT / ("data/study/robustness" if args.study else "data/demo/v2_bm25/robustness")
     manifest_path = directory / "manifest.jsonl"
     existing = index_rows(read_jsonl(manifest_path), "variant_instance_id") if manifest_path.exists() else {}
     if any(row["semantic_equivalence_checked"] for row in existing.values()):
@@ -87,7 +87,7 @@ def main():
         if paper_id not in formatted:
             paper = paper_for(row)
             target = ROOT / "data/robustness/papers" / f"{paper_id}_study_formatted.json" if args.study else (
-                directory / "papers" / f"{paper_id}_formatted.json"
+                ROOT / "data/robustness/papers" / f"{paper_id}_formatted.json"
             )
             target.parent.mkdir(parents=True, exist_ok=True)
             blocks = [{**block, "text": re.sub(r"[ \t]+", "  ", block["text"])}

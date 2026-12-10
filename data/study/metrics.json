@@ -3046,13 +3046,13 @@
       "recorded_minutes": 0
     },
     "agent": {
-      "correction_records": 0,
+      "correction_records": 12,
       "confirmed_human_records": 0,
-      "verdict_changes": 0,
-      "evidence_set_changes": 0,
-      "evidence_added": 0,
-      "evidence_removed": 0,
-      "rationale_changes": 0,
+      "verdict_changes": 4,
+      "evidence_set_changes": 12,
+      "evidence_added": 9,
+      "evidence_removed": 13,
+      "rationale_changes": 12,
       "confirmed_timed_records": 0,
       "recorded_minutes": 0
     }
