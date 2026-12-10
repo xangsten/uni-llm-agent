@@ -3036,7 +3036,7 @@
   "human_correction_audit": {
     "baseline": {
       "correction_records": 12,
-      "confirmed_human_records": 0,
+      "confirmed_human_records": 12,
       "verdict_changes": 5,
       "evidence_set_changes": 7,
       "evidence_added": 12,
@@ -3047,7 +3047,7 @@
     },
     "agent": {
       "correction_records": 12,
-      "confirmed_human_records": 0,
+      "confirmed_human_records": 12,
       "verdict_changes": 4,
       "evidence_set_changes": 12,
       "evidence_added": 9,
@@ -3058,25 +3058,8 @@
     }
   },
   "robustness": {
-    "status": "provisional",
-    "unreviewed_variants": [
-      "P023_c01__claim_paraphrase",
-      "P023_c01__article_format",
-      "P023_c02__claim_paraphrase",
-      "P023_c02__article_format",
-      "P023_c05__claim_paraphrase",
-      "P023_c05__article_format",
-      "P023_c06__claim_paraphrase",
-      "P023_c06__article_format",
-      "P050_c01__claim_paraphrase",
-      "P050_c01__article_format",
-      "P050_candidate02__claim_paraphrase",
-      "P050_candidate02__article_format",
-      "P050_candidate03__claim_paraphrase",
-      "P050_candidate03__article_format",
-      "P050_candidate07__claim_paraphrase",
-      "P050_candidate07__article_format"
-    ],
+    "status": "human_equivalence_confirmed",
+    "unreviewed_variants": [],
     "metrics": {
       "article_format": {
         "original": {

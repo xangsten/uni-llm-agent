@@ -9,7 +9,7 @@
 
 ## Подготовка данных
 
-Из корня `project-repo`. Проверено в Conda `main`. Для извлечения PDF нужен Poppler (`pdftotext`).
+Из корня `project-repo`. Используйте Python 3.11 или новее. Проверено в Conda `main`. Для извлечения PDF нужен Poppler (`pdftotext`).
 
 ```bash
 conda activate main
@@ -172,10 +172,25 @@ done
 
 ```bash
 python scripts/check_submission.py --data-dir data/submission
-python scripts/check_submission.py --data-dir data/submission --require-final
+python scripts/check_submission.py --data-dir data/submission --require-final --require-agent
 python scripts/score.py --gold data/submission/final_annotations.jsonl --pred data/submission/llm_raw.jsonl
 ```
 
-Проверка комплектности сверяет пять файлов с `inputs.jsonl`, включая схемы, покрытие ID и ссылки на блоки. Обычный режим сообщает, сколько записей ждут независимой проверки, а `--require-final` требует завершить её и согласовать итоговые метки. Метрики по `final_annotations.jsonl` публикуйте после успешной строгой проверки.
+Проверка комплектности сверяет схемы, покрытие ID и ссылки на блоки. `--require-final` проверяет независимую проверку и согласование итоговых меток, а `--require-agent` добавляет проверку исходных ответов агента и человеческих исправлений двух методов. В текущем комплекте ручные и итоговые метки согласованы, исправления сверены участниками. Фактическое время исправлений не измерялось.
 
-В `data/study/robustness/` находится актуальный эксперимент на 16 вариантах. Его `inputs.jsonl`, `manifest.jsonl` и `predictions.jsonl` также доступны в `data/robustness/`. Эквивалентность вариантов ещё требует независимой проверки. Архив набора v2 хранится в `data/demo/v2_bm25/robustness/`; команда `python scripts/prepare_robustness.py` восстанавливает именно этот архив, а `--study` работает с актуальным экспериментом.
+## Воспроизведение итогового отчёта
+
+[Отчёт](reports/report.md), [аудит](reports/data_audit.md) и [вклад участников](reports/contributions.md) описывают рабочий набор из 12 утверждений. Исходные ответы, ранги и расходы сохранены в `data/study/` и `data/demo/critic_ablation_deepseek/`. Пересчёт по сохранённым данным выполняется без запросов к DeepSeek. После подготовки PDF и установки зависимостей из начала README выполните:
+
+```bash
+python scripts/prepare_robustness.py --study
+python scripts/check_submission.py --require-final --require-agent
+python -m unittest discover -s tests -v
+python scripts/summarize_study.py
+python -m pip install matplotlib
+python scripts/plot_study.py
+```
+
+`summarize_study.py` пересчитывает Recall@1/3/5/8, метрики предсказаний, классов, исправлений и устойчивости. `plot_study.py` восстанавливает PNG в `reports/figures/`. Для повторного запуска модели используйте команды DeepSeek выше, `--retriever hybrid --neighbor-window 1 --top-k 8 --max-context-chars 9000`. Однопроходные сравнения используют `--method baseline` и по очереди `bm25`, `e5`, `hybrid`. Версия ответа через API может отличаться в новом прогоне, поэтому таблицы отчёта привязаны к сохранённым ответам.
+
+В `data/study/robustness/` находится актуальный эксперимент на 16 независимо проверенных вариантах. Его `inputs.jsonl`, `manifest.jsonl` и `predictions.jsonl` также доступны в `data/robustness/` для сдачи. `prepare_robustness.py --study` восстанавливает форматные копии статей и сохраняет подтверждения для неизменившихся вариантов. Запуск скрипта без `--study` восстанавливает архив v2 в `data/demo/v2_bm25/robustness/`.

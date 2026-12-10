@@ -74,8 +74,7 @@ def main():
     directory = ROOT / ("data/study/robustness" if args.study else "data/demo/v2_bm25/robustness")
     manifest_path = directory / "manifest.jsonl"
     existing = index_rows(read_jsonl(manifest_path), "variant_instance_id") if manifest_path.exists() else {}
-    if any(row["semantic_equivalence_checked"] for row in existing.values()):
-        raise SystemExit("The manifest contains reviewed variants. Keep those reviewed files for scoring.")
+    reviewed = {ident: row for ident, row in existing.items() if row["semantic_equivalence_checked"]}
     inputs = index_rows(read_jsonl(ROOT / ("data/submission/inputs.jsonl" if args.study
                                          else "data/demo/v2_bm25/inputs.jsonl")))
     paraphrases = STUDY_PARAPHRASES if args.study else PARAPHRASES
@@ -112,9 +111,22 @@ def main():
             manifest.append({"source_instance_id": ident, "variant_instance_id": variant_id,
                              "transformation": transformation, "semantic_equivalence_checked": False,
                              "checked_by": None})
+    if reviewed:
+        saved = index_rows(read_jsonl(directory / "inputs.jsonl"))
+        generated = index_rows(manifest, "variant_instance_id")
+        for variant in variants:
+            ident = variant["instance_id"]
+            if ident in reviewed and (
+                saved.get(ident) != variant
+                or any(reviewed[ident][field] != generated[ident][field]
+                       for field in ("source_instance_id", "variant_instance_id", "transformation"))
+            ):
+                raise SystemExit(f"Reviewed variant would change: {ident}")
+        if reviewed.keys() - generated.keys():
+            raise SystemExit("Regeneration would remove reviewed variants")
     write_jsonl(directory / "inputs.jsonl", variants)
-    write_jsonl(manifest_path, manifest)
-    print(f"{len(variants)} draft variants over {len(paraphrases)} claims")
+    write_jsonl(manifest_path, (reviewed.get(row["variant_instance_id"], row) for row in manifest))
+    print(f"{len(variants)} variants over {len(paraphrases)} claims, {len(reviewed)} reviews preserved")
 
 
 if __name__ == "__main__":

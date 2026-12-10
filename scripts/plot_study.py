@@ -17,7 +17,7 @@ def draw(ax, labels, first, second, legends, title):
     x = range(len(labels))
     for offset, values, label, color in zip((-.19, .19), (first, second), legends, COLORS):
         bars = ax.bar([i + offset for i in x], values, width=.33, label=label, color=color)
-        ax.bar_label(bars, labels=[f"{v:.0%}" for v in values], padding=3, fontsize=9)
+        ax.bar_label(bars, labels=[f"{v:.1%}".replace(".", ",") for v in values], padding=3, fontsize=9)
     ax.set_xticks(list(x), labels)
     ax.set_ylim(0, 1.14)
     ax.yaxis.set_major_formatter(PercentFormatter(1))
